@@ -1,0 +1,12 @@
+{
+  "id": "configs",
+  "name": "Configs",
+  "version": "1.0.0",
+  "description": "Live configs in spreadsheet tabs (dev, production, ...): save, publish to running servers, merge, history",
+  "author": "Deneb",
+  "api": 1,
+  "server": "server.ts",
+  "web": "web/index.ts",
+  "style": "web/style.css",
+  "roblox": "roblox"
+}

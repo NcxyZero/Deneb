@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      # (the Luau test is skipped: it needs Lune. Run it on your computer: rokit install, npm test)
+      - run: npm test
+
+  # (plugin-index/.github/workflows/check.yml does the same once the index has its own repository)
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the plugin index
+        run: |
+          base="${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}"
+          if git show "$base:plugin-index/index.json" > "$RUNNER_TEMP/published.json" 2>/dev/null; then
+            node src/cli/main.ts index check plugin-index --published "$RUNNER_TEMP/published.json"
+          else
+            node src/cli/main.ts index check plugin-index
+          fi

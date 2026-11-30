@@ -1,0 +1,12 @@
+{
+  "id": "__ID__",
+  "name": "__ID__",
+  "version": "0.1.0",
+  "description": "What this module does, in one sentence",
+  "author": "Your name",
+  "api": 1,
+  "server": "server.ts",
+  "web": "web/index.ts",
+  "roblox": "roblox",
+  "dependencies": {}
+}

@@ -1,0 +1,37 @@
+# Checks every change of the index. GitHub runs it once this folder is a repository of its own; until then
+# .github/workflows/ci.yml of Deneb does the same.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # (the tool runs from its source; it never runs the modules' code)
+      - uses: actions/checkout@v4
+        with:
+          repository: NcxyZero/Deneb
+          path: .deneb
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the index
+        run: |
+          base="${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}"
+          if git show "$base:index.json" > "$RUNNER_TEMP/published.json" 2>/dev/null; then
+            node .deneb/src/cli/main.ts index check . --published "$RUNNER_TEMP/published.json"
+          else
+            node .deneb/src/cli/main.ts index check .
+          fi

@@ -1,0 +1,21 @@
+# Deneb behind Caddy, when Caddy already looks after the certificates of this server. In Deneb's settings:
+#   DENEB_MODE=proxy
+#   DENEB_HTTP_PORT=8080
+# Deneb then answers on 127.0.0.1:8080 only. Caddy sends X-Forwarded-For and X-Forwarded-Proto by itself; another proxy
+# has to send both, because Deneb accepts keys and passwords only from HTTPS requests.
+
+deneb.example.com {
+	request_body {
+		# (importing a module from a file sends up to about 8 MB; Deneb has smaller limits for everything else)
+		max_size 10MB
+	}
+	reverse_proxy 127.0.0.1:8080 {
+		health_uri /health
+		health_interval 2s
+		lb_try_duration 5s
+		transport http {
+			# (shorter than Deneb keeps idle connections)
+			keepalive 30s
+		}
+	}
+}

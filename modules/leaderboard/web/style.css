@@ -1,0 +1,2 @@
+.leaderboard .place { font-weight: 600; }
+.leaderboard tbody tr:hover { background: var(--paper); }

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+.env
+*.log
+
+# signing keys of a custom plugin index (docs/CUSTOM_INDEX.md) never belong in a repository
+*.deneb-key

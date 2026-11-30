@@ -1,0 +1,11 @@
+{
+  "id": "announcements",
+  "name": "Announcements",
+  "version": "1.0.0",
+  "description": "Send a message from the panel to every live server of an environment",
+  "author": "Deneb",
+  "api": 1,
+  "server": "server.ts",
+  "web": "web/index.ts",
+  "roblox": "roblox"
+}

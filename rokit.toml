@@ -1,0 +1,7 @@
+# The Luau tools (https://github.com/rojo-rbx/rokit), only needed to work on the Luau code: rokit install
+[tools]
+lune = "lune-org/lune@0.11.1"
+luau-lsp = "JohnnyMorganz/luau-lsp@1.70.1"
+rojo = "rojo-rbx/rojo@7.7.1"
+selene = "Kampfkarren/selene@0.32.0"
+stylua = "JohnnyMorganz/StyLua@2.6.0"

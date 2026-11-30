@@ -1,0 +1,12 @@
+{
+  "id": "leaderboard",
+  "name": "Leaderboard",
+  "version": "1.0.0",
+  "description": "Global leaderboards for any numbers of your players: top 100, a player's own place, hiding and resetting",
+  "author": "Deneb",
+  "api": 1,
+  "server": "server.ts",
+  "web": "web/index.ts",
+  "style": "web/style.css",
+  "roblox": "roblox"
+}

@@ -1,0 +1,79 @@
+# Push a tag such as v0.1.0 (the version in package.json) to release the deneb tool for every system. Rokit finds the
+# archives by their names (the system and the processor) and the program inside: rokit add NcxyZero/Deneb deneb
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  # (not on macOS: its openssl may be LibreSSL, which the certificate tests cannot read)
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run index:check
+
+  build:
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, name: windows-x86_64 }
+          - { os: ubuntu-latest, name: linux-x86_64 }
+          - { os: macos-latest, name: macos-aarch64 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: The tag is the version in package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      # (it also starts the program it built)
+      - run: npm run build:exe
+      - name: Pack
+        run: |
+          archive="$PWD/deneb-${GITHUB_REF_NAME#v}-${{ matrix.name }}.zip"
+          cd dist/bin
+          if command -v zip > /dev/null; then zip "$archive" deneb*; else 7z a "$archive" deneb*; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: deneb-*.zip
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum deneb-*.zip > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" deneb-*.zip SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

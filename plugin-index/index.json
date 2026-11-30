@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "modules": {
+    "announcements": {
+      "1.0.0": {
+        "manifest": {
+          "id": "announcements",
+          "name": "Announcements",
+          "version": "1.0.0",
+          "description": "Send a message from the panel to every live server of an environment",
+          "author": "Deneb",
+          "api": 1,
+          "server": "server.ts",
+          "dependencies": {},
+          "web": "web/index.ts",
+          "roblox": "roblox"
+        },
+        "files": {
+          "README.md": {
+            "size": 681,
+            "sha256": "60f619d890bc86c6c6c482f784f6405c2fd04e933a76e05791a587b8d8efd359"
+          },
+          "deneb.d.ts": {
+            "size": 7163,
+            "sha256": "61b1d61e42ba70bbf5a9ec306d2bed69199eeaae08a6a629ae8b4a62d9c1aa4b"
+          },
+          "deneb.module.json": {
+            "size": 271,
+            "sha256": "a39df753fdfa5f26a81cd18f10f5408e92e6e17def43c879efc7804c15565c90"
+          },
+          "roblox/init.luau": {
+            "size": 2329,
+            "sha256": "a70ca4b91174329813c6cb0653ff219ed68fca9976b6e301abcbb9e8b513a18e"
+          },
+          "server.ts": {
+            "size": 3512,
+            "sha256": "17915a5c74ef5bd283e8caffdb50c13f477ee7c3746eb6b5e4c262ad40a8dbd1"
+          },
+          "web/index.ts": {
+            "size": 3744,
+            "sha256": "244084617dc0c89a24b530c40cf0fa409a39a0abe1955856cb7b37adf2d98e38"
+          }
+        }
+      }
+    }
+  }
+}

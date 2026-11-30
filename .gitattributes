@@ -1,0 +1,4 @@
+# LF everywhere: the plugin index lists SHA-256 hashes of these files, so a line ending is content
+* text=auto eol=lf
+*.png binary
+*.ico binary

@@ -1,0 +1,28 @@
+# docker compose up -d --build
+# The setup code of the first start: docker compose logs deneb
+# Docker keeps port 80 for Deneb all the time. Where another program also needs it (acme.sh, certbot, Caddy), use
+# deploy/install.sh or the proxy mode instead.
+services:
+  deneb:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+      - "80:8080"
+    environment:
+      DENEB_PUBLIC_PORT: "8443"
+      # The public IP address of this server (you accept the Let's Encrypt agreement), used on the first start only
+      DENEB_ADDRESSES: ""
+    volumes:
+      - deneb-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  # everything Deneb knows, the master key included
+  deneb-data:
